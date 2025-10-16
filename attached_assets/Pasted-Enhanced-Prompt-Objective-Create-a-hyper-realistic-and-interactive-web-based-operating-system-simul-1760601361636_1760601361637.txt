@@ -1,0 +1,54 @@
+Enhanced Prompt
+Objective: Create a hyper-realistic and interactive web-based operating system simulation, "Web-XP," that captures the aesthetic and core functionality of Windows XP. The entire project must be delivered as a single, self-contained HTML file that runs flawlessly in modern browsers like Chrome.
+
+Core Requirements:
+
+UI/UX Shell & Environment:
+
+Desktop: Implement a fully interactive desktop environment. Users should be able to select, drag, and open icons. Include a right-click context menu with options like "Create New Folder" and "Change Wallpaper."
+
+Start Menu: A functional, multi-level Start Menu mimicking the classic Windows XP layout, providing access to all applications.
+
+Taskbar: A persistent taskbar at the bottom with a Start button, quick launch icons, a list of open applications, and a system tray with a functional clock.
+
+Window Management: All applications must open in draggable, resizable, minimizable, maximizable, and closable windows. The active window should always appear on top (manage z-index).
+
+Visual Style: Recreate the iconic "Luna" theme of Windows XP, with its vibrant blue and green colors, rounded corners, and classic button styles.
+
+Functional Applications:
+
+My Computer / File Explorer: A file manager that simulates a directory structure (C:\, My Documents, Desktop). Allow for the creation and deletion of virtual files and folders.
+
+Notepad: A simple, functional text editor. Include options to "Save" (using browser localStorage) and "Open" virtual text files.
+
+MS Paint: A canvas-based drawing application with basic tools: pencil, brush, color picker, eraser, and a fill bucket.
+
+Command Prompt (CMD.exe) with Python: A terminal emulator with classic commands like echo, dir, cls, date, and help. Crucially, integrate Pyodide to provide a fully functional, client-side Python REPL within the terminal.
+
+Internet Explorer 6: A browser-within-a-browser using an <iframe>. It should have a URL bar, back, forward, and home buttons.
+
+Windows Media Player: A simple media player that can play a pre-loaded .mp4 video file or audio file.
+
+Games:
+
+Minesweeper: A fully playable version of the classic game.
+
+Solitaire: The classic Klondike Solitaire card game.
+
+Creative Details & "Easter Eggs":
+
+Sounds: Integrate the iconic Windows XP startup, shutdown, and error sounds.
+
+Clippy the Assistant: Create an animated, interactive "Clippy" assistant that occasionally pops up with unhelpful but amusing tips.
+
+Blue Screen of Death (BSOD): If a user attempts a "dangerous" action (like trying to delete a virtual System32 folder), trigger a full-screen, realistic BSOD error message.
+
+Customization: Allow the user to right-click the desktop and choose from a few classic wallpapers (like the green "Bliss" hill).
+
+Technical Constraints & Output Format:
+
+Single File Delivery: The final output must be a single .html file. All JavaScript, CSS, image assets (encoded in Base64), and library dependencies must be embedded directly into the HTML document.
+
+Libraries: Use lightweight libraries where necessary for complex features (e.g., a library for window management, Pyodide for Python). Ensure they are loaded from a CDN or embedded.
+
+Code Structure: Present the entire project within one single, well-commented code block. Use comments to clearly delineate the HTML structure, the CSS styles for different components, and the JavaScript logic for the OS shell and each individual application.

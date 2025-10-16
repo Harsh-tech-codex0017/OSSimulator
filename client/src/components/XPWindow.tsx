@@ -16,6 +16,7 @@ interface XPWindowProps {
   isMaximized?: boolean;
   onMaximize?: () => void;
   isMinimized?: boolean;
+  onMinimize?: () => void;
 }
 
 export default function XPWindow({
@@ -32,6 +33,7 @@ export default function XPWindow({
   isMaximized = false,
   onMaximize,
   isMinimized = false,
+  onMinimize,
 }: XPWindowProps) {
   const [position, setPosition] = useState({ x: defaultX, y: defaultY });
   const [isDragging, setIsDragging] = useState(false);
@@ -69,8 +71,6 @@ export default function XPWindow({
     }
   }, [isDragging]);
 
-  if (isMinimized) return null;
-
   const windowStyle = isMaximized
     ? { left: 0, top: 0, width: '100%', height: 'calc(100% - 40px)' }
     : { left: position.x, top: position.y, width: size.width, height: size.height };
@@ -79,7 +79,7 @@ export default function XPWindow({
     <div
       className={`absolute bg-xp-window border-2 rounded-t-lg shadow-xl animate-window-open ${
         isActive ? 'border-xp-border z-50' : 'border-gray-400 z-40'
-      }`}
+      } ${isMinimized ? 'hidden' : ''}`}
       style={windowStyle}
       onClick={onFocus}
       data-testid={`window-${title.toLowerCase().replace(/\s/g, '-')}`}
@@ -101,6 +101,7 @@ export default function XPWindow({
             size="icon"
             variant="ghost"
             className="h-5 w-5 hover:bg-[#1E61D5] active:bg-[#1850B5] rounded-sm"
+            onClick={onMinimize}
             data-testid="button-minimize"
           >
             <Minus className="h-3 w-3 text-white" />

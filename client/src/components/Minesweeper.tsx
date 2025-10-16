@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import XPDialog from './XPDialog';
 
 type Cell = {
   isMine: boolean;
@@ -66,6 +67,18 @@ export default function Minesweeper() {
   const [board, setBoard] = useState<Cell[][]>(createBoard());
   const [gameOver, setGameOver] = useState(false);
   const [won, setWon] = useState(false);
+  const [dialogMessage, setDialogMessage] = useState<{ title: string; message: string; icon: 'error' | 'success' } | null>(null);
+
+  const checkWin = (board: Cell[][]) => {
+    for (let row = 0; row < GRID_SIZE; row++) {
+      for (let col = 0; col < GRID_SIZE; col++) {
+        if (!board[row][col].isMine && !board[row][col].isRevealed) {
+          return false;
+        }
+      }
+    }
+    return true;
+  };
 
   const handleCellClick = (row: number, col: number) => {
     if (gameOver || won || board[row][col].isFlagged) return;
@@ -75,11 +88,19 @@ export default function Minesweeper() {
       newBoard[row][col].isRevealed = true;
       setBoard(newBoard);
       setGameOver(true);
-      alert('Game Over! You hit a mine!');
+      setDialogMessage({ title: 'Minesweeper', message: 'Game Over! You hit a mine!', icon: 'error' });
       return;
     }
 
     revealCell(newBoard, row, col);
+    
+    if (checkWin(newBoard)) {
+      setWon(true);
+      setBoard(newBoard);
+      setDialogMessage({ title: 'Minesweeper', message: 'Congratulations! You won!', icon: 'success' });
+      return;
+    }
+    
     setBoard(newBoard);
   };
 
@@ -119,6 +140,7 @@ export default function Minesweeper() {
     setBoard(createBoard());
     setGameOver(false);
     setWon(false);
+    setDialogMessage(null);
   };
 
   const getCellColor = (num: number) => {
@@ -128,6 +150,14 @@ export default function Minesweeper() {
 
   return (
     <div className="h-full flex flex-col items-center justify-center bg-[#C0C0C0] p-4">
+      {dialogMessage && (
+        <XPDialog
+          title={dialogMessage.title}
+          message={dialogMessage.message}
+          icon={dialogMessage.icon}
+          onClose={() => setDialogMessage(null)}
+        />
+      )}
       <div className="mb-4">
         <Button onClick={resetGame} data-testid="button-reset">
           New Game
@@ -148,8 +178,8 @@ export default function Minesweeper() {
                 onContextMenu={(e) => handleRightClick(e, rowIndex, colIndex)}
                 data-testid={`cell-${rowIndex}-${colIndex}`}
               >
-                {cell.isFlagged && !cell.isRevealed && '🚩'}
-                {cell.isRevealed && cell.isMine && '💣'}
+                {cell.isFlagged && !cell.isRevealed && '⚑'}
+                {cell.isRevealed && cell.isMine && '✱'}
                 {cell.isRevealed && !cell.isMine && cell.neighborMines > 0 && (
                   <span style={{ color: getCellColor(cell.neighborMines) }}>
                     {cell.neighborMines}
